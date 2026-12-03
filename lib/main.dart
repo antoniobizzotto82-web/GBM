@@ -328,7 +328,7 @@ class HistoryPage extends StatefulWidget {
 class _HistoryPageState extends State<HistoryPage> {
   List<GbmDoc> docs = [];
   @override void initState() { super.initState(); load(); }
-  Future<void> load() async { final all = await Store.all(); if (!mounted) return; setState(() { docs = all.where((d) => widget.serviceId == null || d.serviceId == widget.serviceId).reversed.toList(); }); }
+  Future<void> load() async { final all = await Store.all(); if (!mounted) return; setState(() { docs = all.where((d) => widget.serviceId == null || d.serviceId == widget.serviceId).toList().reversed.toList(); }); }
   @override Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('Historial'), backgroundColor: navy, foregroundColor: Colors.white,
       actions: [IconButton(icon: const Icon(Icons.download), onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => ExportPage(initialService: widget.serviceId))))]),
