@@ -20,6 +20,6 @@ Proyecto inicial para Android con:
 ## Importante
 - Este entorno de chat no puede publicar el repositorio en tu cuenta ni ejecutar una compilación de CodeMagic; el ZIP contiene el proyecto fuente listo para subir.
 - El workflow genera el proyecto Android base con `flutter create .`.
-- Para firma de producción, configurá un keystore en CodeMagic con el nombre `gbm_keystore`, o quitá temporalmente la sección `android_signing` para una compilación de prueba si el workflow de tu cuenta lo requiere.
+- El workflow no referencia un keystore llamado `gbm_keystore`, así que evita el error de firma que aparece si esa clave no está configurada en CodeMagic. Esta configuración sirve para probar la compilación; si después necesitás publicar una versión firmada para distribución, configurá una clave de firma propia.
 - Los documentos se guardan localmente en el celular; no se sincronizan automáticamente entre dispositivos.
 - Son presupuestos y comprobantes internos. La opción Talonario X no es una factura fiscal autorizada por ARCA.
